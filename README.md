@@ -68,7 +68,7 @@ GET /health
 ```
 Returns API status.
 
-### Analyze Single Document
+### Analyze Document
 ```
 POST /api/document-analyze
 Header: x-api-key: <your_api_key>
@@ -85,11 +85,10 @@ Header: x-api-key: <your_api_key>
 
 Accepts a list of document objects and returns results for all.
 
----
 
-## Approach
+Approach
 
-### Data Extraction Strategy
+Data Extraction Strategy
 
 **1. Text Extraction (by file type)**
 - **PDF** — Each page is converted to an image using `pdf2image`, then OCR is applied via `pytesseract` to extract text. This handles both native and scanned PDFs.
