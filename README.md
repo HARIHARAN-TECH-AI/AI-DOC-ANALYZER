@@ -85,33 +85,47 @@ Header: x-api-key: <your_api_key>
 
 Accepts a list of document objects and returns results for all.
 
+---
 
-Approach
+## Approach
 
-Data Extraction Strategy
+### Data Extraction Strategy
 
-**1. Text Extraction (by file type)**
+#### 1. Text Extraction (by file type)
+
 - **PDF** — Each page is converted to an image using `pdf2image`, then OCR is applied via `pytesseract` to extract text. This handles both native and scanned PDFs.
+
 - **DOCX** — Paragraphs are read directly using `python-docx` without needing OCR.
+
 - **Images (PNG/JPG/JPEG)** — `pytesseract` performs OCR directly on the image to extract text.
 
-**2. AI Analysis via OpenRouter (Mixtral-8x7B)**
+---
+
+#### 2. AI Analysis via OpenRouter (Mixtral-8x7B)
 
 Once text is extracted, it is sent to the OpenRouter API with a structured prompt that asks the model to return:
 
-- **Summary** — A concise 2-3 sentence overview of the document content.
+- **Summary** — A concise 2–3 sentence overview of the document content.
+
 - **Named Entities** — Extracted structured data including:
-  - `names` — People mentioned in the document
-  - `dates` — Date references
-  - `organizations` — Company or institution names
-  - `amounts` — Monetary or numerical values
+  - `names` — People mentioned in the document  
+  - `dates` — Date references  
+  - `organizations` — Company or institution names  
+  - `amounts` — Monetary or numerical values  
+
 - **Sentiment** — Overall tone classified as `Positive`, `Negative`, or `Neutral`.
 
-**3. Response Validation**
-- The model response is parsed as JSON using regex matching.
-- Entities are validated to ensure all required fields exist and are properly typed.
-- Sentiment is checked against allowed values and defaults to `Neutral` if unexpected.
+---
 
-**4. Security**
-- All endpoints are protected with an `x-api-key` header check.
-- File type and filename extension are validated to match before processing.
+#### 3. Response Validation
+
+- The model response is parsed as JSON using regex matching.  
+- Entities are validated to ensure all required fields exist and are properly typed.  
+- Sentiment is checked against allowed values and defaults to `Neutral` if unexpected.  
+
+---
+
+#### 4. Security
+
+- All endpoints are protected with an `x-api-key` header check.  
+- File type and filename extension are validated before processing.  
